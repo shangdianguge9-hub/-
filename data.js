@@ -11,7 +11,7 @@ window.RANK_DATA = {
       "2026-12-06",
       "2026-12-12"
     ],
-    "generatedAt": "2026-12-12T19:44:27+08:00",
+    "generatedAt": "2026-12-12T15:44:19+00:00",
     "listOrder": [
       {
         "type": "popularity",
@@ -3307,9 +3307,9 @@ window.RANK_DATA = {
         "date": "2026-12-12",
         "source_url": "https://rank.gravity-engine.com/wechat/day/",
         "source_name": "引力引擎小游戏排行榜",
-        "captured_at": "2026-12-12T19:44:27+08:00",
+        "captured_at": "2026-12-12T15:44:19+00:00",
         "source_mode": "initial-state",
-        "auth_used": true,
+        "auth_used": false,
         "note": "公开页当前数据优先；历史日期可能依赖登录态。"
       },
       "lists": [
