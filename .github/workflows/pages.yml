@@ -22,6 +22,8 @@ concurrency:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      ASSET_VERSION: ${{ github.run_id }}-${{ github.run_attempt }}
 
     environment:
       name: github-pages
@@ -92,6 +94,7 @@ jobs:
           cp -R assets/icons/. _site/assets/icons/
           cp data/rankings.json _site/data/
           cp .nojekyll _site/.nojekyll
+          sed -i "s|data.js?v=local|data.js?v=${ASSET_VERSION}|" _site/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

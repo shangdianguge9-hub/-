@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -12,6 +13,7 @@ DATA_PATH = ROOT / "data" / "rankings.json"
 OUTPUT_PATH = ROOT / "data.js"
 ICON_DIR = ROOT / "assets" / "icons"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+BUILD_VERSION = os.environ.get("ASSET_VERSION", "").strip()
 
 
 def detect_extension(content: bytes, content_type: str) -> str:
@@ -59,7 +61,8 @@ def versioned_icon_path(local_icon: str) -> str:
     """Add a content hash so GitHub Pages never serves a stale icon URL."""
     path = ROOT / local_icon
     digest = hashlib.sha1(path.read_bytes()).hexdigest()[:10]
-    return f"{local_icon}?v={digest}"
+    version = f"{digest}-{BUILD_VERSION}" if BUILD_VERSION else digest
+    return f"{local_icon}?v={version}"
 
 
 def clean_item(item: dict) -> dict:
