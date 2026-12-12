@@ -1,0 +1,101 @@
+name: Update rankings and deploy Pages
+
+on:
+  schedule:
+    # 18:00 Asia/Shanghai = 10:00 UTC
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "wechat-rankings-pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        if: github.event_name != 'push'
+        run: python -m playwright install --with-deps chromium
+
+      - name: Fetch public current rankings
+        if: github.event_name != 'push'
+        run: |
+          python scraper.py fetch \
+            --platform wechat \
+            --period day \
+            --public \
+            --limit 10 \
+            --out data
+
+      - name: Build website data
+        run: python build_site.py
+
+      - name: Validate 7-day rankings
+        run: |
+          python validate_data.py \
+            --input data/rankings.json \
+            --platform wechat \
+            --period day \
+            --limit 10 \
+            --min-lists 2
+
+      - name: Commit updated snapshots
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data data.js assets/icons
+          if git diff --cached --quiet; then
+            echo "No ranking changes to commit."
+          else
+            git commit -m "chore: update wechat mini-game rankings"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        run: |
+          rm -rf _site
+          mkdir -p _site/assets/icons _site/data
+          cp index.html styles.css app.js data.js _site/
+          cp -R assets/icons/. _site/assets/icons/
+          cp data/rankings.json _site/data/
+          cp .nojekyll _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

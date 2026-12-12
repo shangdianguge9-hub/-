@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>RankScope 微信小游戏日榜项目说明</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #1e2a26; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 10.2pt; line-height: 1.65; background: #fff; }
+  .page { min-height: 0; display: block; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .page-footer { margin-top: 10mm; padding-top: 7mm; display: flex; justify-content: space-between; color: #84918c; font-size: 8.5pt; border-top: 1px solid #dfe8e3; }
+  .eyebrow { margin: 0 0 5mm; color: #3b755b; font-size: 8pt; font-weight: 700; letter-spacing: 0.18em; }
+  h1 { margin: 0; font-size: 23pt; line-height: 1.2; letter-spacing: -0.03em; color: #143c2d; }
+  h2 { margin: 0 0 4mm; font-size: 17pt; color: #174832; }
+  h3 { margin: 5mm 0 2mm; font-size: 12pt; color: #24533e; }
+  p { margin: 0 0 2.8mm; }
+  .subtitle { color: #65746e; font-size: 10pt; margin: 2mm 0 6mm; }
+  .cover-band { padding: 8mm 12mm 7mm; border-radius: 7mm; color: white; background: linear-gradient(135deg, #0b1915 0%, #174a35 64%, #8ad85f 155%); }
+  .cover-band h1 { color: #fff; }
+  .cover-band .eyebrow { color: #b7ef77; }
+  .cover-band .subtitle { color: #c6dbd0; margin-bottom: 0; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; margin: 4mm 0 4mm; }
+  .meta-card { padding: 2.5mm 3mm; border: 1px solid #dce8e1; border-radius: 3mm; background: #f6faf7; }
+  .meta-card span { display: block; color: #75837d; font-size: 7pt; margin-bottom: 1mm; }
+  .meta-card strong { font-size: 9.5pt; color: #1c3d30; }
+  figure { margin: 0 0 4mm; text-align: center; }
+  figure img { width: 100%; max-height: 72mm; object-fit: cover; object-position: top; border-radius: 3mm; border: 1px solid #d4e3da; }
+  figcaption { color: #75837d; font-size: 8.5pt; margin-top: 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9pt; }
+  th { background: #24533e; color: #fff; text-align: left; padding: 2.5mm 3mm; }
+  td { padding: 2.4mm 3mm; border: 1px solid #dce8e1; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f5f9f6; }
+  ul, ol { margin: 2mm 0 4mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1.4mm; }
+  .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .callout { margin: 3mm 0 5mm; padding: 4mm 5mm; border-left: 3mm solid #8ad85f; background: #f2f8f3; color: #315044; border-radius: 0 2mm 2mm 0; }
+  .code { font-family: Consolas, "Courier New", monospace; font-size: 8.5pt; background: #f3f6f4; border: 1px solid #dce5e0; border-radius: 2mm; padding: 3mm 4mm; white-space: pre-wrap; color: #24453a; }
+  .tag { display: inline-block; padding: 1mm 2.5mm; border-radius: 99px; background: #e8f6df; color: #326645; font-size: 8pt; margin-right: 1.5mm; }
+  .no-break { page-break-inside: avoid; }
+  .small { color: #697972; font-size: 8.8pt; }
+</style>
+</head>
+<body>
+  <section class="page">
+    <div class="cover-band">
+      <p class="eyebrow">INTERVIEW PROJECT - DATA PRODUCT</p>
+      <h1>RankScope<br>微信小游戏日榜</h1>
+      <p class="subtitle">动态小游戏榜单网页、数据来源与更新说明</p>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-card"><span>项目入口</span><strong>index.html</strong></div>
+      <div class="meta-card"><span>选题平台</span><strong>微信小游戏</strong></div>
+      <div class="meta-card"><span>榜单范围</span><strong>人气榜、畅销榜、畅玩榜</strong></div>
+      <div class="meta-card"><span>数据规模</span><strong>7 天 × 3 榜 × 每日 Top 10</strong></div>
+      <div class="meta-card"><span>数据日期</span><strong>2026-12-06 至 2026-12-12</strong></div>
+      <div class="meta-card"><span>数据来源</span><strong>引力引擎小游戏排行榜</strong></div>
+    </div>
+    <figure class="no-break">
+      <img src="preview-cover.png" alt="RankScope 微信小游戏日榜网页预览" />
+      <figcaption>图 1 网页首页预览。页面支持榜单切换、日期选择、Top 10 展示和名次变化比较。</figcaption>
+    </figure>
+    <div class="page-footer"><span>RankScope 微信小游戏日榜项目说明</span><span>1 / 4</span></div>
+  </section>
+  <section class="page">
+    <p class="eyebrow">01 - PROJECT AND DATA</p>
+    <h2>项目概述</h2>
+    <p>本项目是一个动态的小游戏榜单网页，选题范围为微信小游戏。页面提供人气榜、畅销榜与畅玩榜三个核心榜单，支持切换榜单、选择日期、查看当日 Top 10，并与前一日同一榜单进行名次比较。</p>
+    <p>项目当前收录 2026 年 12 月 6 日至 12 月 12 日连续 7 天的数据。每个榜单每天保存前 10 名，共形成 21 个榜单快照、210 条榜单记录。</p>
+    <table>
+      <thead><tr><th style="width:28%">交付项</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>网页入口</td><td>index.html，压缩包解压后双击即可打开</td></tr>
+        <tr><td>网页数据</td><td>data.js，使用 window.RANK_DATA 直接加载，兼容 file:// 本地打开</td></tr>
+        <tr><td>原始快照</td><td>data/rankings.json 和 data/raw，保留页面 HTML、服务器响应与页面 state</td></tr>
+        <tr><td>离线资源</td><td>assets/icons，保存全部游戏图标，断网也能完整展示</td></tr>
+      </tbody>
+    </table>
+    <h2>数据来源与真实性说明</h2>
+    <p>榜单数据来源于引力引擎小游戏排行榜的微信小游戏日榜页面：<strong>https://rank.gravity-engine.com/wechat/day/</strong>。该页面提供微信小游戏的人气榜、畅销榜、畅玩榜，并支持日榜、周榜、月榜和历史日期查看。</p>
+    <p>项目没有手工编造排名，也没有把同一天的数据复制成多天。每一天均通过页面日期选择器获取对应日期，并把原始页面内容保存到 data/raw，便于逐日核查。</p>
+    <table>
+      <thead><tr><th style="width:25%">数据项</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>人气榜</td><td>微信小游戏人气与用户活跃表现</td></tr>
+        <tr><td>畅销榜</td><td>微信小游戏商业收入表现</td></tr>
+        <tr><td>畅玩榜</td><td>微信小游戏游玩热度与流量表现</td></tr>
+        <tr><td>时间范围</td><td>2026-12-06 至 2026-12-12，连续 7 天</td></tr>
+        <tr><td>榜单条数</td><td>每个榜单每天前 10 名</td></tr>
+      </tbody>
+    </table>
+    <div class="page-footer"><span>RankScope 微信小游戏日榜项目说明</span><span>2 / 4</span></div>
+  </section>
+  <section class="page">
+    <p class="eyebrow">02 - METHOD AND PRODUCT</p>
+    <h2>取数方式</h2>
+    <ol>
+      <li><strong>当前日期读取：</strong>页面包含 rank-initial-state 数据块，脚本优先从该数据块读取排名、游戏信息、霸榜天数和当日变化。</li>
+      <li><strong>历史日期读取：</strong>Playwright 加载已保存的浏览器登录态，使用日期选择器选择目标日期，再读取渲染后的榜单 DOM。</li>
+      <li><strong>原始数据留存：</strong>每次采集同时保存渲染后 HTML、服务器原始响应、页面 state 和标准化 JSON。</li>
+      <li><strong>登录态保护：</strong>登录态保存在 auth.json，已加入 .gitignore，不提交、不公开、不写入网页。</li>
+    </ol>
+    <h2>数据处理与名次变化</h2>
+    <p>采集结果统一整理为排名、游戏 ID、游戏名、图标、分类、发行商、分类排名、变化值、变化文本、变化类型和数据日期等字段。网页中的“较前一日”使用同一榜单前一天 Top 10 计算，不跨榜单比较。</p>
+    <table>
+      <thead><tr><th style="width:45%">情况</th><th>页面显示</th></tr></thead>
+      <tbody>
+        <tr><td>前一日名次大于当日名次</td><td>上升，显示 ↑N</td></tr>
+        <tr><td>前一日名次小于当日名次</td><td>下降，显示 ↓N</td></tr>
+        <tr><td>两日名次相同</td><td>持平</td></tr>
+        <tr><td>前一日未进入 Top 10</td><td>新上榜</td></tr>
+        <tr><td>日期范围第一天</td><td>首日</td></tr>
+      </tbody>
+    </table>
+    <h2>网页功能</h2>
+    <div class="two-column">
+      <ul>
+        <li>切换人气榜、畅销榜和畅玩榜</li>
+        <li>日期选择和前后日期按钮</li>
+        <li>当日 Top 10 与前三名重点卡片</li>
+        <li>游戏图标、分类和发行商</li>
+      </ul>
+      <ul>
+        <li>相较前一日的名次变化</li>
+        <li>霸榜天数与分类排名</li>
+        <li>数据日期和采集时间</li>
+        <li>数据说明弹窗与原始数据下载</li>
+      </ul>
+    </div>
+    <div class="callout">页面在桌面端和移动端均完成浏览器验证；21 个日期与榜单组合全部显示 10 条记录，页面无 JavaScript 运行错误。</div>
+    <div class="page-footer"><span>RankScope 微信小游戏日榜项目说明</span><span>3 / 4</span></div>
+  </section>
+  <section class="page">
+    <p class="eyebrow">03 - UPDATE AND DELIVERY</p>
+    <h2>后续更新方式</h2>
+    <p>建议每天固定时间执行一次采集，避免同一天不同时间的数据口径不一致。</p>
+    <table>
+      <thead><tr><th style="width:8%">步骤</th><th style="width:61%">命令</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="code">python scraper.py fetch --platform wechat --period day --last 1 --state auth.json --limit 10 --out data</td><td>采集当天前 10 名</td></tr>
+        <tr><td>2</td><td class="code">python build_site.py</td><td>重新生成 data.js 并下载新图标</td></tr>
+        <tr><td>3</td><td class="code">python validate_data.py --input data/rankings.json --platform wechat --period day --limit 10 --min-lists 2</td><td>校验数据完整性</td></tr>
+      </tbody>
+    </table>
+    <p>也可以直接运行 update.ps1，按顺序完成采集、构建与校验。若登录态过期，重新执行 python scraper.py login --state auth.json 即可。账号只用于历史数据补录；已有历史快照不会因授权过期而丢失。</p>
+    <p><strong>线上自动化：</strong>项目已配置 .github/workflows/pages.yml，每天中国时间 18:00 自动抓取公开榜单、生成 data.js、校验数据并部署到 GitHub Pages。首次使用时，在 GitHub 仓库中将 Pages 的 Source 设置为 GitHub Actions，再手动运行一次工作流。</p>
+    <h2>AI 工具使用说明</h2>
+    <p>本项目使用 Codex 辅助完成页面结构、视觉样式、前端交互、Playwright 采集脚本、数据校验脚本与说明文档初稿。本人负责确定微信小游戏选题与榜单范围，使用自己的账号完成登录，核对榜单数据，确认页面效果与更新方式。</p>
+    <h2>尚未完成的部分</h2>
+    <ul>
+      <li>GitHub Actions 工作流已配置；尚待创建远程仓库并启用 Pages 后获得最终线上链接。</li>
+      <li>已完成网页操作演示录屏，时长约 26 秒，文件为“演示录屏.webm”。</li>
+      <li>如果引力引擎页面改版，采集脚本中的选择器可能需要同步调整。</li>
+    </ul>
+        <h2>提交文件清单</h2>
+    <div><span class="tag">index.html</span><span class="tag">styles.css</span><span class="tag">app.js</span><span class="tag">data.js</span><span class="tag">assets/icons</span><span class="tag">data</span><span class="tag">scraper.py</span><span class="tag">build_site.py</span><span class="tag">validate_data.py</span><span class="tag">README.md</span><span class="tag">update.ps1</span><span class="tag">说明文档.pdf</span><span class="tag">演示录屏.webm</span></div>
+    <p class="small" style="margin-top: 5mm;">注意：auth.json 包含登录 Cookie，不得加入提交压缩包、公开仓库或演示视频。</p>
+    <div class="page-footer"><span>RankScope 微信小游戏日榜项目说明</span><span>4 / 4</span></div>
+  </section>
+</body>
+</html>

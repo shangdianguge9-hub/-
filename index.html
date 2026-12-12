@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="微信小游戏人气榜、畅销榜、畅玩榜连续 7 天排行榜数据，支持切换日期和查看名次变化。" />
+  <title>小游戏日榜 · 微信小游戏排行榜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <div class="page-glow page-glow--one" aria-hidden="true"></div>
+  <div class="page-glow page-glow--two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="返回页面顶部">
+      <span class="brand-mark">R</span>
+      <span class="brand-copy">
+        <strong>RankScope</strong>
+        <small>小游戏数据观测站</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <span class="live-status"><i></i> 数据已就绪</span>
+      <a class="source-link" id="sourceLink" href="#" target="_blank" rel="noreferrer">查看数据来源</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">WECHAT MINI GAME · DAILY RANK</p>
+        <h1>小游戏<span>日榜</span></h1>
+        <p class="hero-description">
+          连续追踪微信小游戏人气、畅销与畅玩表现。选择日期，查看当日 Top 10，
+          并与前一日排名进行对比。
+        </p>
+        <div class="hero-chips" aria-label="数据概览">
+          <span class="chip"><b>7</b> 天连续数据</span>
+          <span class="chip"><b>3</b> 个核心榜单</span>
+          <span class="chip"><b>10</b> 名 / 榜单</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="最新数据信息">
+        <div class="hero-card-top">
+          <span>LATEST SNAPSHOT</span>
+          <span class="pulse-dot"></span>
+        </div>
+        <strong id="latestDate">2026.12.12</strong>
+        <p>最近一次成功采集</p>
+        <div class="hero-card-grid">
+          <div>
+            <span>数据范围</span>
+            <b id="dateRange">12.06 — 12.12</b>
+          </div>
+          <div>
+            <span>更新时间</span>
+            <b id="latestTime">19:44</b>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="control-bar" aria-label="榜单筛选">
+      <div class="list-tabs" id="listTabs" role="tablist" aria-label="切换榜单"></div>
+
+      <div class="date-controller">
+        <button class="icon-button" id="prevDate" type="button" aria-label="前一天">←</button>
+        <label class="date-field">
+          <span>数据日期</span>
+          <input id="datePicker" type="date" />
+        </label>
+        <button class="icon-button" id="nextDate" type="button" aria-label="后一天">→</button>
+      </div>
+    </section>
+
+    <section class="summary-grid" id="summaryGrid" aria-label="三个榜单冠军概览"></section>
+
+    <section class="ranking-section" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TOP 10 SNAPSHOT</p>
+          <h2><span id="activeListName">人气榜</span><i></i></h2>
+          <p id="activeListDescription">按微信小游戏人气表现排序</p>
+        </div>
+        <div class="snapshot-meta">
+          <div><span>数据日期</span><b id="snapshotDate">2026-12-12</b></div>
+          <div><span>采集时间</span><b id="snapshotTime">19:44:27</b></div>
+        </div>
+      </div>
+
+      <div class="podium" id="podium"></div>
+
+      <div class="ranking-table">
+        <div class="table-head" aria-hidden="true">
+          <span>排名</span>
+          <span>游戏</span>
+          <span>分类</span>
+          <span>发行商</span>
+          <span>较前一日</span>
+        </div>
+        <div id="rankingRows"></div>
+      </div>
+
+      <div class="table-footnote">
+        <span>名次变化根据前一日同一榜单 Top 10 计算</span>
+        <button id="openInfo" class="text-button" type="button">查看数据说明</button>
+      </div>
+    </section>
+
+    <section class="insight-grid" aria-label="数据说明摘要">
+      <article class="insight-card">
+        <span class="insight-index">01</span>
+        <h3>真实榜单快照</h3>
+        <p>数据来自引力引擎小游戏排行榜公开页面，按日保存微信小游戏人气榜、畅销榜与畅玩榜。</p>
+      </article>
+      <article class="insight-card">
+        <span class="insight-index">02</span>
+        <h3>同口径对比</h3>
+        <p>名次变化以同一榜单前一日数据为基准；首次出现在 Top 10 的游戏标记为“新上榜”。</p>
+      </article>
+      <article class="insight-card">
+        <span class="insight-index">03</span>
+        <h3>可持续更新</h3>
+        <p>运行采集脚本保存每日快照，再执行构建脚本重新生成页面数据，网页无需后端即可更新。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>RankScope · 小游戏日榜</strong>
+      <p>数据仅用于作品展示与趋势观察，排名以原始榜单页面为准。</p>
+    </div>
+    <div class="footer-links">
+      <a id="footerSource" href="#" target="_blank" rel="noreferrer">数据来源</a>
+      <a id="downloadData" href="data/rankings.json" download>下载原始数据</a>
+    </div>
+  </footer>
+
+  <dialog class="info-dialog" id="infoDialog">
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">DATA NOTES</p>
+        <h2>数据说明</h2>
+      </div>
+      <button class="dialog-close" id="closeInfo" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="note-block">
+        <h3>数据来源</h3>
+        <p id="dialogSourceText"></p>
+      </div>
+      <div class="note-block">
+        <h3>取数方式</h3>
+        <p>通过 Playwright 加载榜单页面并保存每日快照。当前日期优先读取页面内嵌数据，历史日期通过日期选择器获取。</p>
+      </div>
+      <div class="note-block">
+        <h3>名次变化</h3>
+        <p>以同一榜单前一日 Top 10 为基准计算。前一日未进入 Top 10、但当日进入的游戏标记为“新上榜”。</p>
+      </div>
+      <div class="note-block">
+        <h3>更新方式</h3>
+        <p>每日执行采集脚本保存当天数据，再运行 <code>python build_site.py</code> 更新网页内嵌数据。原始 HTML 会保留在 <code>data/raw</code> 中，便于追溯。</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
