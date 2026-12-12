@@ -8,6 +8,10 @@
 
 页面支持切换榜单、选择日期、查看 Top 10，以及与前一日的名次变化。
 
+线上地址：<https://shangdianguge9-hub.github.io/-/>
+
+GitHub 仓库：<https://github.com/shangdianguge9-hub/->
+
 
 ## GitHub Actions 自动更新
 
@@ -25,14 +29,11 @@
 4. 提交更新后的 `data/`、`data.js` 和图标
 5. 自动部署到 GitHub Pages
 
-首次部署步骤：
+当前部署状态（已完成）：
 
-1. 在 GitHub 创建一个新仓库
-2. 将本项目推送到 `main` 分支
-3. 打开仓库的 `Settings → Pages`
-4. 将 `Build and deployment` 的 Source 设置为 `GitHub Actions`
-5. 打开 `Actions → Update rankings and deploy Pages`
-6. 点击 `Run workflow` 进行首次测试
+1. GitHub Pages 已启用，Source 为 `GitHub Actions`
+2. 工作流已成功完成公开数据抓取、构建、校验和部署
+3. 每次更新后自动发布到 <https://shangdianguge9-hub.github.io/-/>
 
 日常更新不需要 `auth.json`，使用公开发布页模式。GitHub 定时任务可能有几分钟延迟，这是正常现象。
 

@@ -49,7 +49,7 @@
       <p class="subtitle">动态小游戏榜单网页、数据来源与更新说明</p>
     </div>
     <div class="meta-grid">
-      <div class="meta-card"><span>项目入口</span><strong>index.html</strong></div>
+      <div class="meta-card"><span>线上网页</span><strong><a href="https://shangdianguge9-hub.github.io/-/">https://shangdianguge9-hub.github.io/-/</a></strong></div>
       <div class="meta-card"><span>选题平台</span><strong>微信小游戏</strong></div>
       <div class="meta-card"><span>榜单范围</span><strong>人气榜、畅销榜、畅玩榜</strong></div>
       <div class="meta-card"><span>数据规模</span><strong>7 天 × 3 榜 × 每日 Top 10</strong></div>
@@ -143,14 +143,14 @@
       </tbody>
     </table>
     <p>也可以直接运行 update.ps1，按顺序完成采集、构建与校验。若登录态过期，重新执行 python scraper.py login --state auth.json 即可。账号只用于历史数据补录；已有历史快照不会因授权过期而丢失。</p>
-    <p><strong>线上自动化：</strong>项目已配置 .github/workflows/pages.yml，每天中国时间 18:00 自动抓取公开榜单、生成 data.js、校验数据并部署到 GitHub Pages。首次使用时，在 GitHub 仓库中将 Pages 的 Source 设置为 GitHub Actions，再手动运行一次工作流。</p>
+    <p><strong>线上自动化：</strong>项目已配置 .github/workflows/pages.yml，每天中国时间 18:00 自动抓取公开榜单、生成 data.js、校验数据并部署到 GitHub Pages，也支持在 Actions 页面手动触发。线上地址为 <a href="https://shangdianguge9-hub.github.io/-/">https://shangdianguge9-hub.github.io/-/</a>，当前部署状态为成功。</p>
     <h2>AI 工具使用说明</h2>
     <p>本项目使用 Codex 辅助完成页面结构、视觉样式、前端交互、Playwright 采集脚本、数据校验脚本与说明文档初稿。本人负责确定微信小游戏选题与榜单范围，使用自己的账号完成登录，核对榜单数据，确认页面效果与更新方式。</p>
-    <h2>尚未完成的部分</h2>
+    <h2>部署状态与已知限制</h2>
     <ul>
-      <li>GitHub Actions 工作流已配置；尚待创建远程仓库并启用 Pages 后获得最终线上链接。</li>
-      <li>已完成网页操作演示录屏，时长约 26 秒，文件为“演示录屏.webm”。</li>
-      <li>如果引力引擎页面改版，采集脚本中的选择器可能需要同步调整。</li>
+      <li>线上网页已发布：<a href="https://shangdianguge9-hub.github.io/-/">https://shangdianguge9-hub.github.io/-/</a>；GitHub Actions 已成功完成抓取、构建、校验和部署。</li>
+      <li>已完成网页操作演示录屏，时长约 27.6 秒，文件为“演示录屏.webm”。</li>
+      <li>如果引力引擎页面改版，采集脚本中的选择器可能需要同步调整；已有历史快照会保留。</li>
     </ul>
         <h2>提交文件清单</h2>
     <div><span class="tag">index.html</span><span class="tag">styles.css</span><span class="tag">app.js</span><span class="tag">data.js</span><span class="tag">assets/icons</span><span class="tag">data</span><span class="tag">scraper.py</span><span class="tag">build_site.py</span><span class="tag">validate_data.py</span><span class="tag">README.md</span><span class="tag">update.ps1</span><span class="tag">说明文档.pdf</span><span class="tag">演示录屏.webm</span></div>

@@ -88,7 +88,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/assets/icons _site/data
-          cp index.html styles.css app.js data.js _site/
+          cp index.html styles.css app.js data.js favicon.svg _site/
           cp -R assets/icons/. _site/assets/icons/
           cp data/rankings.json _site/data/
           cp .nojekyll _site/.nojekyll

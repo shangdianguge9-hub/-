@@ -55,6 +55,13 @@ def download_icon(url: str) -> str | None:
         return None
 
 
+def versioned_icon_path(local_icon: str) -> str:
+    """Add a content hash so GitHub Pages never serves a stale icon URL."""
+    path = ROOT / local_icon
+    digest = hashlib.sha1(path.read_bytes()).hexdigest()[:10]
+    return f"{local_icon}?v={digest}"
+
+
 def clean_item(item: dict) -> dict:
     return {
         "rank": item.get("rank"),
@@ -98,7 +105,7 @@ def main() -> None:
                 local_icon = icon_cache[icon_url]
                 copied = dict(item)
                 copied["icon_remote"] = icon_url
-                copied["icon"] = local_icon or icon_url or ""
+                copied["icon"] = versioned_icon_path(local_icon) if local_icon else (icon_url or "")
                 items.append(clean_item(copied))
             lists.append({"type": group.get("type"), "title": group.get("title"), "items": items})
 
