@@ -263,6 +263,15 @@ button {
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px rgba(164, 243, 107, 0.55);
 }
+.live-status.stale {
+  color: #ffbd7a;
+}
+
+.live-status.stale i {
+  background: #ffb15c;
+  box-shadow: 0 0 0 4px rgba(255, 177, 92, 0.14), 0 0 14px rgba(255, 177, 92, 0.45);
+}
+
 
 .source-link {
   padding: 9px 15px;

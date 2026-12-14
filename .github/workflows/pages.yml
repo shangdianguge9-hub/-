@@ -2,9 +2,16 @@ name: Update rankings and deploy Pages
 
 on:
   schedule:
-    # 18:00 Asia/Shanghai = 10:00 UTC
-    - cron: "0 10 * * *"
+    # 18:15 / 20:15 / 22:15 Asia/Shanghai. Multiple attempts make the daily
+    # update resilient to GitHub's best-effort scheduled runner queue.
+    - cron: "15 10,12,14 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force fetching today's rankings even if data is current"
+        required: false
+        type: boolean
+        default: true
   push:
     branches:
       - main
@@ -22,6 +29,7 @@ concurrency:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       ASSET_VERSION: ${{ github.run_id }}-${{ github.run_attempt }}
 
@@ -39,15 +47,23 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Check data freshness
+        id: freshness
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FORCE_UPDATE: ${{ inputs.force }}
+        run: python check_update.py
+
       - name: Install Python dependencies
+        if: steps.freshness.outputs.should_fetch == 'true'
         run: pip install -r requirements.txt
 
       - name: Install Playwright Chromium
-        if: github.event_name != 'push'
+        if: steps.freshness.outputs.should_fetch == 'true'
         run: python -m playwright install --with-deps chromium
 
       - name: Fetch public current rankings
-        if: github.event_name != 'push'
+        if: steps.freshness.outputs.should_fetch == 'true'
         run: |
           python scraper.py fetch \
             --platform wechat \
@@ -57,9 +73,11 @@ jobs:
             --out data
 
       - name: Build website data
+        if: steps.freshness.outputs.should_deploy == 'true'
         run: python build_site.py
 
       - name: Validate 7-day rankings
+        if: steps.freshness.outputs.should_deploy == 'true'
         run: |
           python validate_data.py \
             --input data/rankings.json \
@@ -69,7 +87,7 @@ jobs:
             --min-lists 2
 
       - name: Commit updated snapshots
-        if: github.event_name != 'push'
+        if: steps.freshness.outputs.should_fetch == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,11 +100,13 @@ jobs:
           fi
 
       - name: Configure GitHub Pages
+        if: steps.freshness.outputs.should_deploy == 'true'
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Prepare static site
+        if: steps.freshness.outputs.should_deploy == 'true'
         run: |
           rm -rf _site
           mkdir -p _site/assets/icons _site/data
@@ -97,10 +117,12 @@ jobs:
           sed -i "s|data.js?v=local|data.js?v=${ASSET_VERSION}|" _site/index.html
 
       - name: Upload Pages artifact
+        if: steps.freshness.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Deploy to GitHub Pages
+        if: steps.freshness.outputs.should_deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v4

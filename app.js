@@ -78,6 +78,17 @@
     }).format(date).replaceAll("/", "-");
   }
 
+  function currentDateInShanghai() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      timeZone: "Asia/Shanghai",
+    }).formatToParts(new Date());
+    const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
+  }
+
   function getSnapshot(date = state.date) {
     return snapshotMap.get(date) || snapshots[snapshots.length - 1];
   }
@@ -133,6 +144,12 @@
     const latest = snapshots[snapshots.length - 1];
     const latestCaptured = parseTimestamp(latest.meta.captured_at) || latest.meta.captured_at || "—";
     const timePart = latestCaptured.split(" ").pop()?.slice(0, 5) || "—";
+
+    const freshnessStatus = $("#freshnessStatus");
+    const isStale = latest.meta.date < currentDateInShanghai();
+    freshnessStatus.classList.toggle("stale", isStale);
+    freshnessStatus.innerHTML = `<i></i>${isStale ? "数据待更新" : "数据已就绪"}`;
+    freshnessStatus.title = isStale ? `最新数据日期为 ${latest.meta.date}` : `已更新至 ${latest.meta.date}`;
 
     $("#latestDate").textContent = latest.meta.date.replaceAll("-", ".");
     $("#dateRange").textContent = `${formatShortDate(dates[0])} — ${formatShortDate(dates[dates.length - 1])}`;
