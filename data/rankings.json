@@ -4339,7 +4339,7 @@
         "date": "2026-12-14",
         "source_url": "https://rank.gravity-engine.com/wechat/day/",
         "source_name": "引力引擎小游戏排行榜",
-        "captured_at": "2026-12-14T08:45:45+08:00",
+        "captured_at": "2026-12-14T00:55:55+00:00",
         "source_mode": "initial-state",
         "auth_used": false,
         "note": "公开页当前数据优先；历史日期可能依赖登录态。"
@@ -4846,5 +4846,5 @@
       ]
     }
   ],
-  "generated_at": "2026-12-14T08:45:45+08:00"
+  "generated_at": "2026-12-14T00:55:55+00:00"
 }
