@@ -23,6 +23,9 @@
     date: dates[dates.length - 1],
   };
 
+  const AUTO_REFRESH_INTERVAL_MS = 2 * 60 * 1000;
+  const AUTO_REFRESH_STORAGE_KEY = "rankScopeAutoRefreshRevision";
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -138,6 +141,75 @@
       `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="120" height="120" rx="28" fill="#173033"/><text x="60" y="70" text-anchor="middle" font-size="42" fill="#a4f36b">${escapeHtml(item.name?.[0] || "游")}</text></svg>`
     )}`;
     return `<img class="${className}" src="${escapeHtml(item.icon || fallback)}" alt="${escapeHtml(item.name)}" onerror="this.onerror=null;this.src='${fallback}'" />`;
+  }
+
+  function datasetRevision(payloadSnapshots, generatedAt) {
+    const ordered = [...(payloadSnapshots || [])]
+      .filter((snapshot) => snapshot?.meta?.date)
+      .sort((a, b) => a.meta.date.localeCompare(b.meta.date));
+    if (ordered.length === 0) return "";
+    const latest = ordered[ordered.length - 1];
+    return [
+      generatedAt || "",
+      latest.meta.date || "",
+      latest.meta.captured_at || "",
+      String(ordered.length),
+    ].join("|");
+  }
+
+  function readRefreshAttempt() {
+    try {
+      return window.sessionStorage.getItem(AUTO_REFRESH_STORAGE_KEY) || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function writeRefreshAttempt(revision) {
+    try {
+      window.sessionStorage.setItem(AUTO_REFRESH_STORAGE_KEY, revision);
+    } catch {
+      // 本地 file:// 或隐私模式下禁用存储时，用 URL 时间戳防循环。
+    }
+  }
+
+  function clearRefreshAttempt() {
+    try {
+      window.sessionStorage.removeItem(AUTO_REFRESH_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  let refreshRequestInFlight = false;
+  async function checkForDataUpdate() {
+    if (refreshRequestInFlight || document.hidden) return;
+    refreshRequestInFlight = true;
+    try {
+      const endpoint = new URL(`data/rankings.json?_=${Date.now()}`, window.location.href);
+      const response = await fetch(endpoint, { cache: "no-store" });
+      if (!response.ok) return;
+      const remotePayload = await response.json();
+      const remoteRevision = datasetRevision(remotePayload.snapshots, remotePayload.generated_at);
+      const localRevision = datasetRevision(snapshots, data.meta?.generatedAt);
+      if (!remoteRevision || remoteRevision === localRevision) {
+        clearRefreshAttempt();
+        return;
+      }
+
+      if (readRefreshAttempt() === remoteRevision) return;
+      const currentUrl = new URL(window.location.href);
+      const lastRefreshAt = Number(currentUrl.searchParams.get("v"));
+      if (Number.isFinite(lastRefreshAt) && Date.now() - lastRefreshAt < 10 * 60 * 1000) return;
+
+      writeRefreshAttempt(remoteRevision);
+      currentUrl.searchParams.set("v", String(Date.now()));
+      window.location.replace(currentUrl.toString());
+    } catch {
+      // 离线打开或网络暂时失败时保持当前页面，不打扰用户。
+    } finally {
+      refreshRequestInFlight = false;
+    }
   }
 
   function renderStaticMeta() {
@@ -363,4 +435,10 @@
 
   renderStaticMeta();
   render();
+
+  window.setTimeout(() => void checkForDataUpdate(), 5000);
+  window.setInterval(() => void checkForDataUpdate(), AUTO_REFRESH_INTERVAL_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void checkForDataUpdate();
+  });
 })();

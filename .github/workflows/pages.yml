@@ -110,7 +110,10 @@ jobs:
           cp -R assets/icons/. _site/assets/icons/
           cp data/rankings.json _site/data/
           cp .nojekyll _site/.nojekyll
-          sed -i "s|data.js?v=local|data.js?v=${ASSET_VERSION}|" _site/index.html
+          sed -i \
+            -e "s|data.js?v=local|data.js?v=${ASSET_VERSION}|" \
+            -e "s|app.js?v=local|app.js?v=${ASSET_VERSION}|" \
+            _site/index.html
 
       - name: Upload Pages artifact
         if: steps.freshness.outputs.should_deploy == 'true'

@@ -1,35 +1,55 @@
-name: Scheduled ranking refresh
+name: GitHub schedule fallback and watchdog
 
 on:
   schedule:
-    # Temporary 5-minute probe to verify a newly registered GitHub schedule.
+    # GitHub schedule is a best-effort fallback. The cloud scheduler chain
+    # performs the actual zero-delay coordination and restarts every ~5.5h.
     - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
   actions: write
   contents: read
 
 concurrency:
-  group: rank-scope-schedule-probe
+  group: rank-scope-schedule-watchdog
   cancel-in-progress: false
 
 jobs:
-  trigger-update:
+  protect-schedule:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
+      - name: Wait for a finished scheduler run to settle
+        run: sleep 45
+
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check data freshness
+      - name: Keep the cloud scheduler alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          active=$(gh run list \
+            --workflow cloud-scheduler.yml \
+            --limit 30 \
+            --json status \
+            --jq '[.[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting" or .status == "requested" or .status == "pending")] | length')
+          echo "active_scheduler_runs=$active"
+          if [ "$active" -eq 0 ]; then
+            gh workflow run cloud-scheduler.yml --ref main
+          fi
+
+      - name: Check data freshness for scheduled fallback
         id: freshness
+        if: github.event_name == 'schedule'
         env:
           GITHUB_EVENT_NAME: schedule
           FORCE_UPDATE: false
         run: python check_update.py
 
-      - name: Dispatch ranking update
-        if: steps.freshness.outputs.should_fetch == 'true'
+      - name: Dispatch update when the fallback finds stale data
+        if: github.event_name == 'schedule' && steps.freshness.outputs.should_fetch == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main -f force=false

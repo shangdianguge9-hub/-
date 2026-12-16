@@ -15,27 +15,23 @@ GitHub 仓库：<https://github.com/shangdianguge9-hub/->
 
 ## GitHub Actions 自动更新
 
-项目已经包含：
+项目完全依靠 GitHub Actions 更新，不需要本机开机或手动执行：
 
 ```text
-.github/workflows/pages.yml
+.github/workflows/pages.yml            # 抓取、校验、提交并部署 Pages
+.github/workflows/cloud-scheduler.yml  # 云端自续期心跳，每天 00:02 起检查数据
+.github/workflows/schedule-refresh.yml # GitHub schedule 兜底 + 心跳守护
+github_scheduler.py                    # 云端心跳与过期检测脚本
 ```
 
-工作流会在每天中国时间 18:00 自动执行：
+工作流程：
 
-1. 使用公开页面抓取当天微信小游戏榜单
-2. 重新生成 `data.js`
-3. 校验数据
-4. 提交更新后的 `data/`、`data.js` 和图标
-5. 自动部署到 GitHub Pages
+1. 每天中国时间 `00:02` 开始检查当天榜单；如果源站尚未发布当天数据，会在后续时间窗口重试。
+2. 只有仓库数据落后于当天日期时，才触发公开页面抓取。
+3. 重新生成 `data.js`、校验数据、提交更新并自动部署到 GitHub Pages。
+4. 页面打开期间每 2 分钟检查一次数据版本；发现云端已更新时自动刷新页面。
 
-当前部署状态（已完成）：
-
-1. GitHub Pages 已启用，Source 为 `GitHub Actions`
-2. 工作流已成功完成公开数据抓取、构建、校验和部署
-3. 每次更新后自动发布到 <https://shangdianguge9-hub.github.io/-/>
-
-日常更新不需要 `auth.json`，使用公开发布页模式。GitHub 定时任务可能有几分钟延迟，这是正常现象。
+GitHub Actions 的 `schedule` 触发可能延迟或漏触发，因此主调度使用 `cloud-scheduler.yml` 自续期心跳；`schedule-refresh.yml` 继续保留为定时兜底和守护入口。日常更新不需要 `auth.json`，使用公开发布页模式。
 
 ## 项目结构
 
@@ -149,7 +145,7 @@ python scraper.py login --state auth.json
 
 - 数据来源：引力引擎小游戏排行榜
 - 来源地址：<https://rank.gravity-engine.com/wechat/day/>
-- 当前数据范围：2026-12-06 至 2026-12-12
+- 当前数据范围：以网页显示的日期范围为准，每日自动追加
 - 每个榜单保存 Top 10
 - 名次变化以同一榜单前一日 Top 10 为基准
 - 首次出现在 Top 10 的游戏标记为“新上榜”

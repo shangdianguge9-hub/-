@@ -1,0 +1,52 @@
+name: Cloud ranking scheduler
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: rank-scope-cloud-scheduler
+  cancel-in-progress: true
+
+jobs:
+  keep-scheduler-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chain: primary
+            duration_minutes: 315
+            startup_delay_seconds: 0
+            window_delay_seconds: 0
+          - chain: backup
+            duration_minutes: 340
+            startup_delay_seconds: 120
+            window_delay_seconds: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Watch for ranking refresh windows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python github_scheduler.py \
+            --duration-minutes ${{ matrix.duration_minutes }} \
+            --startup-delay-seconds ${{ matrix.startup_delay_seconds }} \
+            --window-delay-seconds ${{ matrix.window_delay_seconds }}
+
+      - name: Restart the scheduler watchdog
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run schedule-refresh.yml --ref main
