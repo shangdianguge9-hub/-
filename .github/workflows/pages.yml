@@ -60,13 +60,23 @@ jobs:
 
       - name: Fetch public current rankings
         if: steps.freshness.outputs.should_fetch == 'true'
+        shell: bash
         run: |
-          python scraper.py fetch \
-            --platform wechat \
-            --period day \
-            --public \
-            --limit 10 \
-            --out data
+          for attempt in 1 2 3; do
+            echo "Public fetch attempt ${attempt}/3"
+            if python scraper.py fetch \
+              --platform wechat \
+              --period day \
+              --public \
+              --limit 10 \
+              --out data; then
+              exit 0
+            fi
+            if [ "${attempt}" -eq 3 ]; then
+              exit 1
+            fi
+            sleep $((attempt * 15))
+          done
 
       - name: Build website data
         if: steps.freshness.outputs.should_deploy == 'true'

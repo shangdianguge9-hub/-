@@ -73,6 +73,26 @@ def wait_until_loaded(page: Page) -> None:
     page.wait_for_selector(".rank-card", timeout=30000)
     page.wait_for_timeout(1500)
 
+def goto_for_fetch(page: Page, url: str, public: bool) -> Any:
+    # 公开页只需要服务器返回的 HTML 和其中的 rank-initial-state；
+    # 等待 commit 可避免第三方脚本/资源阻塞 domcontentloaded 导致超时。
+    return page.goto(
+        url,
+        wait_until="commit" if public else "domcontentloaded",
+        timeout=90000,
+    )
+
+def fetch_public_html(context: BrowserContext, url: str) -> str | None:
+    """先走浏览器上下文自带的 HTTP 请求，绕开页面脚本阻塞。"""
+    try:
+        response = context.request.get(url, timeout=90000)
+        if response.ok:
+            return response.text()
+        print(f"[提示] 公开页 HTTP 状态码: {response.status}", file=sys.stderr)
+    except Exception as exc:
+        print(f"[提示] 公开页直接请求失败，改用浏览器导航: {exc}", file=sys.stderr)
+    return None
+
 def read_initial_state(page: Page) -> dict[str, Any] | None:
     locator = page.locator("#rank-initial-state")
     if locator.count() == 0:
@@ -404,7 +424,7 @@ def trim_lists(lists: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
     return lists
 
 def save_artifact(
-    page: Page,
+    page: Page | None,
     out_dir: Path,
     platform: str,
     period: str,
@@ -413,15 +433,17 @@ def save_artifact(
     source_mode: str,
     auth_used: bool,
     raw_html: str | None = None,
+    initial_state: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     raw_dir = out_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{target.isoformat()}_{platform}_{period}"
-    (raw_dir / f"{stem}.html").write_text(page.content(), encoding="utf-8")
+    rendered_html = page.content() if page is not None else (raw_html or "")
+    (raw_dir / f"{stem}.html").write_text(rendered_html, encoding="utf-8")
     if raw_html:
         (raw_dir / f"{stem}.server-response.html").write_text(raw_html, encoding="utf-8")
-    initial_state = read_initial_state_from_html(raw_html) or read_initial_state(page)
+    initial_state = initial_state or read_initial_state_from_html(raw_html) or (read_initial_state(page) if page is not None else None)
     if initial_state is not None:
         state_suffix = (
             "initial-state"
@@ -510,11 +532,50 @@ def do_fetch(args: argparse.Namespace) -> int:
         for target in dates:
             context = make_context(browser, state_path, public=args.public)
             page = context.new_page()
-            response = page.goto(route_for(args.platform, args.period), wait_until="domcontentloaded", timeout=60000)
-            raw_html = response.text() if response else None
+            url = route_for(args.platform, args.period)
+            raw_html = fetch_public_html(context, url) if args.public else None
+            if raw_html is None:
+                response = goto_for_fetch(page, url, public=args.public)
+                raw_html = response.text() if response else None
             initial_state = read_initial_state_from_html(raw_html)
+            page_date = None
+            state_value = state_date(initial_state)
+            if state_value:
+                try:
+                    page_date = date.fromisoformat(state_value)
+                except ValueError:
+                    page_date = None
+
+            # 公开当前页的榜单就在服务器返回的 rank-initial-state 中。
+            # 直接解析可以绕开页面脚本和第三方资源的长时间等待。
+            if args.public and target is None and page_date is not None and initial_state:
+                quick_lists, quick_mode = choose_lists(
+                    page, page_date, args.limit, initial_state=initial_state
+                )
+                quick_lists = trim_lists(quick_lists, args.limit)
+                if quick_lists and all(group.get("items") for group in quick_lists):
+                    target = page_date
+                    payload = save_artifact(
+                        page=None,
+                        out_dir=out_dir,
+                        platform=args.platform,
+                        period=args.period,
+                        target=target,
+                        lists=quick_lists,
+                        source_mode=quick_mode,
+                        auth_used=False,
+                        raw_html=raw_html,
+                        initial_state=initial_state,
+                    )
+                    summary = ", ".join(
+                        f"{group['title']}={len(group['items'])}" for group in payload["lists"]
+                    )
+                    print(f"{target} 完成: {summary} ({quick_mode})")
+                    context.close()
+                    continue
+
             wait_until_loaded(page)
-            page_date = current_date_from_page(page) or (
+            page_date = page_date or current_date_from_page(page) or (
                 date.fromisoformat(state_date(initial_state)) if state_date(initial_state) else None
             )
             if target is None:

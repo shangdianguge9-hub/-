@@ -80,7 +80,7 @@ def pages_run_is_active() -> bool:
         "--limit",
         "20",
         "--json",
-        "status",
+        "status,event",
     )
     if result.returncode != 0:
         log(f"查询 Pages 工作流状态失败: {result.stderr.strip() or result.stdout.strip()}")
@@ -90,7 +90,11 @@ def pages_run_is_active() -> bool:
         runs = json.loads(result.stdout)
     except json.JSONDecodeError:
         return False
-    return any(run.get("status") in ACTIVE_RUN_STATUSES for run in runs)
+    # push 触发的部署只发布已有数据，不会抓取，因此不能阻塞过期检测。
+    return any(
+        run.get("status") in ACTIVE_RUN_STATUSES and run.get("event") != "push"
+        for run in runs
+    )
 
 
 def trigger_pages_update() -> bool:
