@@ -1,11 +1,6 @@
 name: Update rankings and deploy Pages
 
 on:
-  schedule:
-    # 00:00 Asia/Shanghai, with 02:00 / 04:00 retries only if data is stale.
-    # GitHub scheduled runners are best-effort, so the retries protect the
-    # midnight update without causing duplicate fetches after success.
-    - cron: "0 16,18,20 * * *"
   workflow_dispatch:
     inputs:
       force:

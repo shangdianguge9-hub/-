@@ -1,0 +1,35 @@
+name: Scheduled ranking refresh
+
+on:
+  schedule:
+    # Temporary 5-minute probe to verify a newly registered GitHub schedule.
+    - cron: "*/5 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: rank-scope-schedule-probe
+  cancel-in-progress: false
+
+jobs:
+  trigger-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check data freshness
+        id: freshness
+        env:
+          GITHUB_EVENT_NAME: schedule
+          FORCE_UPDATE: false
+        run: python check_update.py
+
+      - name: Dispatch ranking update
+        if: steps.freshness.outputs.should_fetch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main -f force=false
