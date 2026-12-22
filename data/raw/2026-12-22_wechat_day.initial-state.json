@@ -1,6 +1,6 @@
 {
   "path": "/wechat/day/",
-  "fetchedAt": 1797869733896,
+  "fetchedAt": 1797955068612,
   "ranks": [
     {
       "type": "popularity",
@@ -14,11 +14,11 @@
             "change": 0,
             "change_label": {
               "first_msg": "霸榜17天",
-              "updated_at": 1797869234
+              "updated_at": 1797912223
             },
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -44,7 +44,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "其他"
             },
             "tag_list": [],
@@ -70,7 +70,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 2,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -89,14 +89,40 @@
             }
           },
           {
-            "app_id": 34592326,
+            "app_id": 34970654,
             "ranking": 4,
             "stat_datetime": "2026-12-22",
-            "change": 1,
+            "change": 2,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 3,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34970654,
+              "mini_app_id": "wx0e6e04a2f9b661c9",
+              "app_name": "捞火锅咯",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/1bbf7d77b3c02ef97a093299e7040718",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "益智",
+              "publisher_id": 20302767,
+              "publisher_name": "武汉千勋科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34592326,
+            "ranking": 5,
+            "stat_datetime": "2026-12-22",
+            "change": 0,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "棋牌"
             },
             "tag_list": [
@@ -118,32 +144,6 @@
             }
           },
           {
-            "app_id": 34970654,
-            "ranking": 5,
-            "stat_datetime": "2026-12-22",
-            "change": 1,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 3,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34970654,
-              "mini_app_id": "wx0e6e04a2f9b661c9",
-              "app_name": "捞火锅咯",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/1bbf7d77b3c02ef97a093299e7040718",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 0,
-              "publisher_name": "",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
             "app_id": 34963367,
             "ranking": 6,
             "stat_datetime": "2026-12-22",
@@ -151,7 +151,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 4,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -177,7 +177,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 5,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -196,14 +196,66 @@
             }
           },
           {
-            "app_id": 34966855,
+            "app_id": 34892765,
             "ranking": 8,
             "stat_datetime": "2026-12-22",
-            "change": 1,
+            "change": 3,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 6,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34892765,
+              "mini_app_id": "wx5306c5978fdb76e4",
+              "app_name": "QQ经典农场",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/45966eb06e92a14455ad134a095cebb7",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "模拟经营",
+              "publisher_id": 20002309,
+              "publisher_name": "深圳市腾讯计算机系统有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34592325,
+            "ranking": 9,
+            "stat_datetime": "2026-12-22",
+            "change": 4,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 7,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34592325,
+              "mini_app_id": "wxb98ac240fd74b0e3",
+              "app_name": "抓大鹅",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/d85af53c8b419374c68c23931d867133",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "益智",
+              "publisher_id": 20002380,
+              "publisher_name": "青岛蓝飞互娱科技股份有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34966855,
+            "ranking": 10,
+            "stat_datetime": "2026-12-22",
+            "change": -1,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 8,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -223,13 +275,13 @@
           },
           {
             "app_id": 34966159,
-            "ranking": 9,
+            "ranking": 11,
             "stat_datetime": "2026-12-22",
-            "change": 1,
+            "change": -1,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 7,
-              "updated_at": 1797869234,
+              "ranking": 9,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -248,92 +300,14 @@
             }
           },
           {
-            "app_id": 34892765,
-            "ranking": 10,
-            "stat_datetime": "2026-12-22",
-            "change": 1,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 8,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34892765,
-              "mini_app_id": "wx5306c5978fdb76e4",
-              "app_name": "QQ经典农场",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/45966eb06e92a14455ad134a095cebb7",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "模拟经营",
-              "publisher_id": 20002309,
-              "publisher_name": "深圳市腾讯计算机系统有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34965446,
-            "ranking": 11,
-            "stat_datetime": "2026-12-22",
-            "change": 1,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 9,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34965446,
-              "mini_app_id": "wx643f638c904e3ab0",
-              "app_name": "甄嬛传：归来",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/f46ec606ee313d68c0c7d1b3a1b95697",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 20002345,
-              "publisher_name": "深圳市拾光筑梦文化传媒有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34592325,
+            "app_id": 34882438,
             "ranking": 12,
             "stat_datetime": "2026-12-22",
-            "change": 1,
+            "change": 2,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 10,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34592325,
-              "mini_app_id": "wxb98ac240fd74b0e3",
-              "app_name": "抓大鹅",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/d85af53c8b419374c68c23931d867133",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 20002380,
-              "publisher_name": "青岛蓝飞互娱科技股份有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34882438,
-            "ranking": 13,
-            "stat_datetime": "2026-12-22",
-            "change": 1,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 11,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -353,13 +327,13 @@
           },
           {
             "app_id": 34762384,
-            "ranking": 14,
+            "ranking": 13,
             "stat_datetime": "2026-12-22",
-            "change": 2,
+            "change": 3,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 12,
-              "updated_at": 1797869234,
+              "ranking": 11,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -378,6 +352,32 @@
             }
           },
           {
+            "app_id": 34965446,
+            "ranking": 14,
+            "stat_datetime": "2026-12-22",
+            "change": -2,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 12,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34965446,
+              "mini_app_id": "wx643f638c904e3ab0",
+              "app_name": "甄嬛传：归来",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/f46ec606ee313d68c0c7d1b3a1b95697",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "益智",
+              "publisher_id": 20002345,
+              "publisher_name": "深圳市拾光筑梦文化传媒有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
             "app_id": 34902347,
             "ranking": 15,
             "stat_datetime": "2026-12-22",
@@ -385,7 +385,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 13,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -404,66 +404,14 @@
             }
           },
           {
-            "app_id": 34970386,
+            "app_id": 34967147,
             "ranking": 16,
             "stat_datetime": "2026-12-22",
-            "change": 2,
+            "change": 5,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 14,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34970386,
-              "mini_app_id": "wx75b91709a0e6fe67",
-              "app_name": "火线精英：突围",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/9ca759e1dd07fc6f7d0faabf43c24719",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 0,
-              "publisher_name": "",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34967144,
-            "ranking": 17,
-            "stat_datetime": "2026-12-22",
-            "change": 3,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 15,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34967144,
-              "mini_app_id": "wx08e4168e260b87bd",
-              "app_name": "巨兽破城进化",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/31217b0165076ac3e11f1c63213d03c0",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 0,
-              "publisher_name": "",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34967147,
-            "ranking": 18,
-            "stat_datetime": "2026-12-22",
-            "change": 3,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 16,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -482,14 +430,95 @@
             }
           },
           {
-            "app_id": 34592338,
-            "ranking": 19,
+            "app_id": 34967075,
+            "ranking": 17,
             "stat_datetime": "2026-12-22",
-            "change": 3,
+            "change": 9,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 17,
-              "updated_at": 1797869234,
+              "ranking": 15,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34967075,
+              "mini_app_id": "wx9080125b3b6dafb4",
+              "app_name": "解局达人",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/cbe9eff8ef9350846ae36fa3b910e7ae",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "益智",
+              "publisher_id": 20232337,
+              "publisher_name": "广州宝莉科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34592337,
+            "ranking": 18,
+            "stat_datetime": "2026-12-22",
+            "change": 9,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 2,
+              "updated_at": 1797912223,
+              "game_type_main_name": "棋牌"
+            },
+            "tag_list": [
+              "棋牌",
+              "传统棋牌"
+            ],
+            "app_info": {
+              "app_id": 34592337,
+              "mini_app_id": "wxb52b11c4dd14b6fc",
+              "app_name": "天天斗地主真人版",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/02c285946634f5250b60b4f4c7dd1667",
+              "game_type_main_name": "棋牌",
+              "game_type_sub_name": "牌类",
+              "publisher_id": 20002368,
+              "publisher_name": "深圳市禅游科技股份有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34967322,
+            "ranking": 19,
+            "stat_datetime": "2026-12-22",
+            "change": 31,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 3,
+              "updated_at": 1797912223,
+              "game_type_main_name": "棋牌"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34967322,
+              "mini_app_id": "wx0fd499103a120630",
+              "app_name": "好友斗地主",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/31f8ed49982cc24a3b6342153c94dd67",
+              "game_type_main_name": "棋牌",
+              "game_type_sub_name": "牌类",
+              "publisher_id": 20302998,
+              "publisher_name": "广州港游科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34592338,
+            "ranking": 20,
+            "stat_datetime": "2026-12-22",
+            "change": 2,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 16,
+              "updated_at": 1797912224,
               "game_type_main_name": "休闲"
             },
             "tag_list": [
@@ -509,32 +538,6 @@
               "description": "",
               "app_os": 3
             }
-          },
-          {
-            "app_id": 34966928,
-            "ranking": 20,
-            "stat_datetime": "2026-12-22",
-            "change": 3,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 18,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34966928,
-              "mini_app_id": "wx12c960fd5d45dd89",
-              "app_name": "动物搬搬砖",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/4be290c59f310c9f122cf0893b2fb32b",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "消除",
-              "publisher_id": 20302488,
-              "publisher_name": "广州摩摩达科技有限公司",
-              "description": "",
-              "app_os": 3
-            }
           }
         ],
         "page_info": {
@@ -549,43 +552,14 @@
       "data": {
         "list": [
           {
-            "app_id": 34592330,
+            "app_id": 34692328,
             "ranking": 1,
             "stat_datetime": "2026-12-22",
-            "change": 0,
-            "change_label": {
-              "first_msg": "霸榜17天",
-              "updated_at": 1797869234
-            },
-            "app_genre_ranking": {
-              "ranking": 1,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34592330,
-              "mini_app_id": "wx31a9c726536cdacc",
-              "app_name": "向僵尸开炮",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/2ff6b3e53aa84522c310ef0ab9765ae4",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 20182323,
-              "publisher_name": "海南盛昌网络科技有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34692328,
-            "ranking": 2,
-            "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 1,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "其他"
             },
             "tag_list": [],
@@ -604,92 +578,66 @@
             }
           },
           {
-            "app_id": 34967296,
-            "ranking": 3,
+            "app_id": 34592330,
+            "ranking": 2,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": -1,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869234,
-              "game_type_main_name": "角色"
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34967296,
-              "mini_app_id": "wx0ad978920a831b66",
-              "app_name": "我要去修行",
+              "app_id": 34592330,
+              "mini_app_id": "wx31a9c726536cdacc",
+              "app_name": "向僵尸开炮",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/d86954ecedb7a3d1d7ea4b26e71d947e",
-              "game_type_main_name": "角色",
-              "game_type_sub_name": "卡牌",
-              "publisher_id": 0,
-              "publisher_name": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/2ff6b3e53aa84522c310ef0ab9765ae4",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "益智",
+              "publisher_id": 20182323,
+              "publisher_name": "海南盛昌网络科技有限公司",
               "description": "",
               "app_os": 3
             }
           },
           {
-            "app_id": 34820282,
-            "ranking": 4,
+            "app_id": 34842350,
+            "ranking": 3,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 10,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 2,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34820282,
-              "mini_app_id": "wx961a01b2c8096028",
-              "app_name": "向往的生活",
+              "app_id": 34842350,
+              "mini_app_id": "wx2ea52a972ea18e5e",
+              "app_name": "疯狂水世界",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/f394e815d74509c5ff6c735855926437",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/3a21babb254d2b7f567c7bc5e19c9099",
               "game_type_main_name": "休闲",
               "game_type_sub_name": "模拟经营",
-              "publisher_id": 20002362,
-              "publisher_name": "深圳市必凡娱乐科技有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34592329,
-            "ranking": 5,
-            "stat_datetime": "2026-12-22",
-            "change": 0,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 3,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34592329,
-              "mini_app_id": "wx087d98a0884bbe3b",
-              "app_name": "浪漫餐厅",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/4e6117ad571bb3900200f3927f1b5592",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 20012364,
-              "publisher_name": "北京柠檬微趣科技股份有限公司",
+              "publisher_id": 20002301,
+              "publisher_name": "益世界网络科技有限公司",
               "description": "",
               "app_os": 3
             }
           },
           {
             "app_id": 34963367,
-            "ranking": 6,
+            "ranking": 4,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 2,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 4,
-              "updated_at": 1797869234,
+              "ranking": 3,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -708,14 +656,118 @@
             }
           },
           {
-            "app_id": 34965446,
+            "app_id": 34820282,
+            "ranking": 5,
+            "stat_datetime": "2026-12-22",
+            "change": -1,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 4,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34820282,
+              "mini_app_id": "wx961a01b2c8096028",
+              "app_name": "向往的生活",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/f394e815d74509c5ff6c735855926437",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "模拟经营",
+              "publisher_id": 20002362,
+              "publisher_name": "深圳市必凡娱乐科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34632349,
+            "ranking": 6,
+            "stat_datetime": "2026-12-22",
+            "change": 8,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 1,
+              "updated_at": 1797912223,
+              "game_type_main_name": "竞技"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34632349,
+              "mini_app_id": "wxada4175c8b2a9864",
+              "app_name": "无尽冬日",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/23581fa35013fd5ff1c3319332df3482",
+              "game_type_main_name": "竞技",
+              "game_type_sub_name": "对战",
+              "publisher_id": 20052313,
+              "publisher_name": "点点互动（北京）科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34967296,
             "ranking": 7,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": -4,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 1,
+              "updated_at": 1797912223,
+              "game_type_main_name": "角色"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34967296,
+              "mini_app_id": "wx0ad978920a831b66",
+              "app_name": "我要去修行",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/d86954ecedb7a3d1d7ea4b26e71d947e",
+              "game_type_main_name": "角色",
+              "game_type_sub_name": "卡牌",
+              "publisher_id": 20303000,
+              "publisher_name": "厦门玩兴网络科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34592329,
+            "ranking": 8,
+            "stat_datetime": "2026-12-22",
+            "change": -3,
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 5,
-              "updated_at": 1797869234,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34592329,
+              "mini_app_id": "wx087d98a0884bbe3b",
+              "app_name": "浪漫餐厅",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/4e6117ad571bb3900200f3927f1b5592",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "益智",
+              "publisher_id": 20012364,
+              "publisher_name": "北京柠檬微趣科技股份有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34965446,
+            "ranking": 9,
+            "stat_datetime": "2026-12-22",
+            "change": -2,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 6,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -735,13 +787,13 @@
           },
           {
             "app_id": 34817273,
-            "ranking": 8,
+            "ranking": 10,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": -2,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 6,
-              "updated_at": 1797869234,
+              "ranking": 7,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -760,66 +812,66 @@
             }
           },
           {
-            "app_id": 34592381,
-            "ranking": 9,
+            "app_id": 34818118,
+            "ranking": 11,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 9,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 7,
-              "updated_at": 1797869234,
-              "game_type_main_name": "休闲"
+              "ranking": 2,
+              "updated_at": 1797912223,
+              "game_type_main_name": "竞技"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34592381,
-              "mini_app_id": "wx6cce8ac2ea74103e",
-              "app_name": "跃动小子",
+              "app_id": 34818118,
+              "mini_app_id": "wxd5a7455f2d66f698",
+              "app_name": "奔奔王国",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/9b55ac030b0c695137f8079c6524cae2",
-              "game_type_main_name": "休闲",
-              "game_type_sub_name": "益智",
-              "publisher_id": 20052324,
-              "publisher_name": "波克科技集团有限公司",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/4fd1672124806da7d544d6190b07faa6",
+              "game_type_main_name": "竞技",
+              "game_type_sub_name": "对战",
+              "publisher_id": 20192451,
+              "publisher_name": "福州点点松云网络有限公司",
               "description": "",
               "app_os": 3
             }
           },
           {
-            "app_id": 34742338,
-            "ranking": 10,
+            "app_id": 34819273,
+            "ranking": 12,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 13,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 2,
-              "updated_at": 1797869234,
-              "game_type_main_name": "角色"
+              "ranking": 8,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34742338,
-              "mini_app_id": "wxcbc1fc07fb13d667",
-              "app_name": "灵画师",
+              "app_id": 34819273,
+              "mini_app_id": "wx47e577dc5b3fde6f",
+              "app_name": "我的花园世界",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/af04c4d0bf59cf9d7b30a429fc053532",
-              "game_type_main_name": "角色",
-              "game_type_sub_name": "ARPG",
-              "publisher_id": 20122310,
-              "publisher_name": "广州光游网络科技有限公司",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/56bdf38b0e0dc79934938bd4f73b9850",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "模拟经营",
+              "publisher_id": 20192478,
+              "publisher_name": "厦门麟贝互娱科技有限公司",
               "description": "",
               "app_os": 3
             }
           },
           {
             "app_id": 34963907,
-            "ranking": 11,
+            "ranking": 13,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": -2,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 8,
-              "updated_at": 1797869234,
+              "ranking": 9,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -838,14 +890,40 @@
             }
           },
           {
-            "app_id": 34632344,
-            "ranking": 12,
+            "app_id": 34742338,
+            "ranking": 14,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": -4,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 9,
-              "updated_at": 1797869234,
+              "ranking": 2,
+              "updated_at": 1797912223,
+              "game_type_main_name": "角色"
+            },
+            "tag_list": [],
+            "app_info": {
+              "app_id": 34742338,
+              "mini_app_id": "wxcbc1fc07fb13d667",
+              "app_name": "灵画师",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/af04c4d0bf59cf9d7b30a429fc053532",
+              "game_type_main_name": "角色",
+              "game_type_sub_name": "ARPG",
+              "publisher_id": 20122310,
+              "publisher_name": "广州光游网络科技有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34632344,
+            "ranking": 15,
+            "stat_datetime": "2026-12-22",
+            "change": -3,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 10,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -864,147 +942,40 @@
             }
           },
           {
-            "app_id": 34842350,
-            "ranking": 13,
+            "app_id": 34772445,
+            "ranking": 16,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 10,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 10,
-              "updated_at": 1797869234,
+              "ranking": 11,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34842350,
-              "mini_app_id": "wx2ea52a972ea18e5e",
-              "app_name": "疯狂水世界",
+              "app_id": 34772445,
+              "mini_app_id": "wx4557e6fdca0cc576",
+              "app_name": "保卫向日葵",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/3a21babb254d2b7f567c7bc5e19c9099",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/352469a6052a8f152e37247611db6587",
               "game_type_main_name": "休闲",
-              "game_type_sub_name": "模拟经营",
-              "publisher_id": 20002301,
-              "publisher_name": "益世界网络科技有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34632349,
-            "ranking": 14,
-            "stat_datetime": "2026-12-22",
-            "change": 0,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 1,
-              "updated_at": 1797869234,
-              "game_type_main_name": "竞技"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34632349,
-              "mini_app_id": "wxada4175c8b2a9864",
-              "app_name": "无尽冬日",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/23581fa35013fd5ff1c3319332df3482",
-              "game_type_main_name": "竞技",
-              "game_type_sub_name": "对战",
-              "publisher_id": 20052313,
-              "publisher_name": "点点互动（北京）科技有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34966825,
-            "ranking": 15,
-            "stat_datetime": "2026-12-22",
-            "change": 0,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 3,
-              "updated_at": 1797869234,
-              "game_type_main_name": "角色"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34966825,
-              "mini_app_id": "wxb81d1ca54ee06660",
-              "app_name": "仙临九界",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/26189d5797c46ad462c09c6b230daa2b",
-              "game_type_main_name": "角色",
-              "game_type_sub_name": "卡牌",
-              "publisher_id": 20192379,
-              "publisher_name": "深圳盟趣科技有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34592326,
-            "ranking": 16,
-            "stat_datetime": "2026-12-22",
-            "change": 0,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 1,
-              "updated_at": 1797869234,
-              "game_type_main_name": "棋牌"
-            },
-            "tag_list": [
-              "棋牌",
-              "传统棋牌"
-            ],
-            "app_info": {
-              "app_id": 34592326,
-              "mini_app_id": "wxd0e404d795ea6f80",
-              "app_name": "腾讯欢乐斗地主",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/3346274bed9aabffae3b4fb958caa380",
-              "game_type_main_name": "棋牌",
-              "game_type_sub_name": "牌类",
-              "publisher_id": 20002309,
-              "publisher_name": "深圳市腾讯计算机系统有限公司",
-              "description": "",
-              "app_os": 3
-            }
-          },
-          {
-            "app_id": 34602412,
-            "ranking": 17,
-            "stat_datetime": "2026-12-22",
-            "change": 0,
-            "change_label": {},
-            "app_genre_ranking": {
-              "ranking": 4,
-              "updated_at": 1797869234,
-              "game_type_main_name": "角色"
-            },
-            "tag_list": [],
-            "app_info": {
-              "app_id": 34602412,
-              "mini_app_id": "wxfd8da8f8efcda4a7",
-              "app_name": "原始征途",
-              "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/f89015f706e6df65a81b466b3e7d90b7",
-              "game_type_main_name": "角色",
-              "game_type_sub_name": "MMO",
-              "publisher_id": 20012407,
-              "publisher_name": "巨人网络集团股份有限公司",
+              "game_type_sub_name": "塔防",
+              "publisher_id": 20152334,
+              "publisher_name": "深圳市一起梦游科技有限公司",
               "description": "",
               "app_os": 3
             }
           },
           {
             "app_id": 34966930,
-            "ranking": 18,
+            "ranking": 17,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 1,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 11,
-              "updated_at": 1797869234,
+              "ranking": 12,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1023,53 +994,82 @@
             }
           },
           {
-            "app_id": 34966958,
-            "ranking": 19,
+            "app_id": 34802431,
+            "ranking": 18,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": 5,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 5,
-              "updated_at": 1797869234,
-              "game_type_main_name": "角色"
+              "ranking": 13,
+              "updated_at": 1797912223,
+              "game_type_main_name": "休闲"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34966958,
-              "mini_app_id": "wx96d5cd65b58b13b2",
-              "app_name": "我叫MT：崛起",
+              "app_id": 34802431,
+              "mini_app_id": "wxc5c6c4e6b4b0075f",
+              "app_name": "造化仙府",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/3f68a039ffc214c8058af09c9a750116",
-              "game_type_main_name": "角色",
-              "game_type_sub_name": "卡牌",
-              "publisher_id": 20302735,
-              "publisher_name": "海南祺曜互动娱乐有限公司",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/0107234bc21f91b8d57cfb07f6489014",
+              "game_type_main_name": "休闲",
+              "game_type_sub_name": "模拟经营",
+              "publisher_id": 20152376,
+              "publisher_name": "上海沛炫网络科技有限公司",
               "description": "",
               "app_os": 3
             }
           },
           {
-            "app_id": 34818118,
-            "ranking": 20,
+            "app_id": 34602412,
+            "ranking": 19,
             "stat_datetime": "2026-12-22",
-            "change": 0,
+            "change": -2,
             "change_label": {},
             "app_genre_ranking": {
-              "ranking": 2,
-              "updated_at": 1797869234,
-              "game_type_main_name": "竞技"
+              "ranking": 3,
+              "updated_at": 1797912223,
+              "game_type_main_name": "角色"
             },
             "tag_list": [],
             "app_info": {
-              "app_id": 34818118,
-              "mini_app_id": "wxd5a7455f2d66f698",
-              "app_name": "奔奔王国",
+              "app_id": 34602412,
+              "mini_app_id": "wxfd8da8f8efcda4a7",
+              "app_name": "原始征途",
               "subtitle": "",
-              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/4fd1672124806da7d544d6190b07faa6",
-              "game_type_main_name": "竞技",
-              "game_type_sub_name": "对战",
-              "publisher_id": 20192451,
-              "publisher_name": "福州点点松云网络有限公司",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/f89015f706e6df65a81b466b3e7d90b7",
+              "game_type_main_name": "角色",
+              "game_type_sub_name": "MMO",
+              "publisher_id": 20012407,
+              "publisher_name": "巨人网络集团股份有限公司",
+              "description": "",
+              "app_os": 3
+            }
+          },
+          {
+            "app_id": 34592326,
+            "ranking": 20,
+            "stat_datetime": "2026-12-22",
+            "change": -4,
+            "change_label": {},
+            "app_genre_ranking": {
+              "ranking": 1,
+              "updated_at": 1797912223,
+              "game_type_main_name": "棋牌"
+            },
+            "tag_list": [
+              "棋牌",
+              "传统棋牌"
+            ],
+            "app_info": {
+              "app_id": 34592326,
+              "mini_app_id": "wxd0e404d795ea6f80",
+              "app_name": "腾讯欢乐斗地主",
+              "subtitle": "",
+              "icon_url": "https://gravity-client-resource.oss-cn-hangzhou.aliyuncs.com/1/icon/3346274bed9aabffae3b4fb958caa380",
+              "game_type_main_name": "棋牌",
+              "game_type_sub_name": "牌类",
+              "publisher_id": 20002309,
+              "publisher_name": "深圳市腾讯计算机系统有限公司",
               "description": "",
               "app_os": 3
             }
@@ -1093,11 +1093,11 @@
             "change": 0,
             "change_label": {
               "first_msg": "霸榜109天",
-              "updated_at": 1797869411
+              "updated_at": 1797912223
             },
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1123,7 +1123,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 2,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1149,7 +1149,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 3,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1175,7 +1175,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 4,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1201,7 +1201,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 5,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1227,7 +1227,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 6,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1253,7 +1253,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 7,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1279,7 +1279,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 8,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1305,7 +1305,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 9,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1331,7 +1331,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 10,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1357,7 +1357,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 11,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1383,7 +1383,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 12,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1409,7 +1409,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 13,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1435,7 +1435,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 14,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1461,7 +1461,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 15,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1487,7 +1487,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 16,
-              "updated_at": 1797869411,
+              "updated_at": 1797912223,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1513,7 +1513,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 17,
-              "updated_at": 1797869411,
+              "updated_at": 1797912224,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1539,7 +1539,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 18,
-              "updated_at": 1797869411,
+              "updated_at": 1797912224,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
@@ -1565,7 +1565,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 1,
-              "updated_at": 1797869411,
+              "updated_at": 1797912224,
               "game_type_main_name": "动作"
             },
             "tag_list": [],
@@ -1591,7 +1591,7 @@
             "change_label": {},
             "app_genre_ranking": {
               "ranking": 19,
-              "updated_at": 1797869411,
+              "updated_at": 1797912224,
               "game_type_main_name": "休闲"
             },
             "tag_list": [],
